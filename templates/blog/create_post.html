@@ -1,0 +1,11 @@
+<h1>Create Blog Post</h1>
+
+<form method="POST">
+
+    {% csrf_token %} #Cross-Site Request Forgery token
+
+    {{ form.as_p }}
+
+    <button type="submit">Create Post</button>
+
+</form>

@@ -1,0 +1,39 @@
+<h1>All Blog Posts</h1>
+
+<a href="{% url 'create_post' %}">Create Post</a>
+
+{% for post in posts %}
+
+    <hr>
+
+    <h2>{{ post.title }}</h2>
+
+    <p>{{ post.content }}</p>
+
+    
+    <p>Author: {{ post.author.username }}</p>
+
+    <p>Post ID: {{ post.id }}</p>
+
+    <br>
+
+    <small>Created: {{ post.created_at }}</small>
+
+    <br><br>
+
+    {% if request.user == post.author %}
+
+        <a href="{% url 'update_post' post.id %}">Edit</a>
+
+        <a href="{% url 'delete_post' post.id %}">Delete</a>
+
+        <a href="{% url 'post_detail' post.id %}">{{ post.title }}</a>
+
+        <a href="{% url 'create_post' %}">Create New Post</a>
+
+        <a href="{% url 'post_detail' post.id %}">Read More</a>
+        
+        <a href="{% url 'my_posts' %}">My Posts</a>
+    {% endif %}
+
+{% endfor %}

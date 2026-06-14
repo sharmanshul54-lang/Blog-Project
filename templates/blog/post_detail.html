@@ -1,0 +1,52 @@
+<h1>{{ post.title }}</h1>
+
+<p>Likes: {{ post.likes.count }}</p>
+
+<a href="{% url 'like_post' post.id %}">Like ❤️</a>
+
+<p>{{ post.content }}</p>
+
+<p>Author: {{ post.author.username }}</p>
+
+<hr>
+
+<h2>Add Comment</h2>
+
+<form method="POST" action="{% url 'add_comment' post.id %}">
+    {% csrf_token %}
+    {{ form.as_p }}
+
+    <button type="submit">
+        Comment
+    </button>
+</form>
+
+<hr>
+
+<h2>Comments</h2>
+
+{% for comment in comments %}
+
+    <div>
+        <strong>{{ comment.user.username }}</strong>
+
+        <p>{{ comment.text }}</p>
+
+        <small>{{ comment.created_at }}</small>
+
+        <p>Current User: {{ request.user.username }}</p>
+
+        {% if comment.user == request.user %}
+    <a href="{% url 'delete_comment' comment.id %}">
+        Delete
+    </a>
+{% endif %}
+    </div>
+
+    <hr>
+
+{% empty %}
+
+    <p>No comments yet.</p>
+
+{% endfor %}
